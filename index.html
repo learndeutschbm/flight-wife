@@ -22,7 +22,7 @@ button{cursor:pointer;border:0}
 input{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px}
 .note{color:var(--sub);font-size:14px}.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body data-l="both">
+</style></head><body data-l="en">
 <style>
 header{background:var(--wine);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 0}
 header>*{max-width:760px;margin-inline:auto}header h1{font-size:34px;margin-top:12px}header .en+.ml{color:#ffd5e3}
@@ -32,7 +32,7 @@ header svg{display:block;width:100%;margin-top:4px}
 #dir{margin-top:14px}
 </style>
 <header>
-<div class="seg" id="lang"><button data-v="both">English + മലയാളം</button><button data-v="en">English</button><button data-v="ml">മലയാളം</button></div>
+<div class="seg" id="lang"><button data-v="en">English</button><button data-v="ml">മലയാളം</button><button data-v="both">English + മലയാളം</button></div>
 <h1><span class="en">Galway to Kochi, and back</span><span class="ml" lang="ml" style="font-size:.62em">ഗാൽവേയിൽ നിന്ന് കൊച്ചിയിലേക്ക്</span></h1>
 <div class="seg" id="dir"><button data-v="out"><span class="en">Going to Kochi</span><span class="ml" lang="ml">പോകുന്നത്</span></button><button data-v="ret"><span class="en">Back to Galway</span><span class="ml" lang="ml">തിരിച്ച്</span></button></div>
 <svg viewBox="0 0 400 250" role="img" aria-label="Route: Galway, Dublin, Doha, Kochi">
@@ -97,7 +97,7 @@ nav{position:fixed;inset:auto 0 0;background:var(--wine);display:flex;justify-co
 <nav><a href="#flights"><span class="en">Flights</span><span class="ml" lang="ml">വിമാനം</span></a><a href="#steps"><span class="en">Steps</span><span class="ml" lang="ml">ഘട്ടങ്ങൾ</span></a><a href="#gates"><span class="en">Gates</span><span class="ml" lang="ml">ഗേറ്റ്</span></a><a href="#help"><span class="en">Help</span><span class="ml" lang="ml">സഹായം</span></a></nav>
 <script>{
 const $=i=>document.getElementById(i),T=(m,e)=>`<span class="en" lang="en">${e}</span><span class="ml" lang="ml">${m}</span>`,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const KEY='kochi-trip-2';let S={l:'both',d:'out',ck:{},f:{a:{n:'QR018',t:'14:05',d:'2027-02-05',g:''},b:{n:'QR4782',t:'07:10',d:'2027-02-06',g:''},c:{n:'QR4783',t:'15:10',d:'2027-03-06',g:''},e:{n:'QR019',t:'01:30',d:'2027-03-07',g:''}}};
+const KEY='kochi-trip-2';let S={lang:'en',d:'out',ck:{},f:{a:{n:'QR018',t:'14:05',d:'2027-02-05',g:''},b:{n:'QR4782',t:'07:10',d:'2027-02-06',g:''},c:{n:'QR4783',t:'15:10',d:'2027-03-06',g:''},e:{n:'QR019',t:'01:30',d:'2027-03-07',g:''}}};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...o,f:{...S.f,...o.f}}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const DUB='Europe/Dublin',DOH='Asia/Qatar',COK='Asia/Kolkata';
@@ -188,11 +188,11 @@ let h;if(!all)h=`<h3>${T('അടുത്തത് എന്താണെന്�
 else if(!nx)h=`<h3>${T('ഈ യാത്ര കഴിഞ്ഞു.','This journey is complete.')}</h3>`;
 else{const m=Math.ceil((nx[0]-n)/6e4),d=m/1440|0,hh=(m%1440)/60|0,z=nx[1][5]||L[nx[1][1]][4];h=T('അടുത്തത്','Next')+`<b>${d?d+'d ':''}${d||hh?hh+'h ':''}${m%60}m</b><h3>${T(nx[1][3],nx[1][4])}</h3><span>${new Intl.DateTimeFormat('en-GB',{timeZone:z,weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(nx[0])}, ${z===DUB?'Irish':z===DOH?'Doha':'Indian'} time</span>`}
 $('next').innerHTML=h;$('clk').innerHTML=[['Ireland','അയർലൻഡ്',DUB],['Doha','ദോഹ',DOH],['Kochi','കൊച്ചി',COK]].map(([e,m,z])=>`<div>${T(m,e)}<strong>${new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit'}).format(n)}</strong></div>`).join('')}
-function seg(){document.body.dataset.l=S.l;for(const[i,v]of[['lang',S.l],['dir',S.d]])$(i).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
+function seg(){document.body.dataset.l=S.lang;for(const[i,v]of[['lang',S.lang],['dir',S.d]])$(i).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
 function all(){seg();flights();plan();steps();$('gi').value=S.f[dk()].g;gate();now();$('wa').innerHTML=W[S.d].map(p=>{const m={'Dublin airport':'ഡബ്ലിൻ എയർപോർട്ടിൽ','Kochi airport':'കൊച്ചി എയർപോർട്ടിൽ',Doha:'ദോഹയിൽ',Kochi:'കൊച്ചിയിൽ',Dublin:'ഡബ്ലിനിൽ'}[p]+' എത്തി';return A('https://wa.me/?text='+encodeURIComponent('I have reached '+p+'. '+m+'.'),m,'Reached '+p)}).join('')}
 $('dl').innerHTML=D.map((x,i)=>`<li>${ck('doc'+i,x[0],x[1])}</li>`).join('');
 $('cards').innerHTML=C.map((x,i)=>`<button data-c="${i}">${T(x[0],x[1])}</button>`).join('');
-$('lang').onclick=e=>{const b=e.target.closest('button');if(b){S.l=b.dataset.v;seg();save()}};
+$('lang').onclick=e=>{const b=e.target.closest('button');if(b){S.lang=b.dataset.v;seg();save()}};
 $('dir').onclick=e=>{const b=e.target.closest('button');if(b&&S.d!==b.dataset.v){S.d=b.dataset.v;all();save()}};
 $('cards').onclick=e=>{const b=e.target.closest('button');if(b){const x=C[b.dataset.c];$('dt').textContent=x[1];$('dm').textContent=x[0];$('dg').showModal()}};
 $('dc').onclick=()=>$('dg').close();
