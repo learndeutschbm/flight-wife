@@ -12,12 +12,12 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans","Noto Sans Malayalam",sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 h1,h2,h3{font-family:"Baloo Chettan 2","Noto Sans Malayalam",sans-serif;line-height:1.15;margin:0}h2{font-size:30px}h3{font-size:21px}
 section{padding:36px max(16px,calc((100vw - 760px)/2)) 8px}
-.ml,.en{display:block}.ml+.en{color:var(--sub);font-size:.92em}h2 .en,h3 .en{font-size:.68em!important;font-weight:500}
-[data-l=ml] .ml+.en,[data-l=en] .ml{display:none}[data-l=en] .ml+.en{color:inherit;font-size:1em!important}
+.en,.ml{display:block}.en+.ml{color:var(--sub);font-size:.92em}h2 .ml,h3 .ml{font-size:.68em!important;font-weight:500}
+[data-l=en] .en+.ml,[data-l=ml] .en{display:none}[data-l=ml] .en+.ml{color:inherit;font-size:1em!important}
 button,input,.btn{font:inherit;min-height:46px;border-radius:12px}
 button{cursor:pointer;border:0}
-.btn{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 14px;background:var(--wine);color:#fff;text-decoration:none;font-weight:600;line-height:1.3}.btn .en{color:#ffdbe7!important}
-.btn.two{background:var(--soft);color:var(--link)}.btn.two .en{color:var(--sub)!important}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 14px;background:var(--wine);color:#fff;text-decoration:none;font-weight:600;line-height:1.3}.btn .ml{color:#ffdbe7!important}
+.btn.two{background:var(--soft);color:var(--link)}.btn.two .ml{color:var(--sub)!important}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 input{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px}
 .note{color:var(--sub);font-size:14px}.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:12px}
@@ -25,16 +25,16 @@ input{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(-
 </style></head><body data-l="both">
 <style>
 header{background:var(--wine);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 0}
-header>*{max-width:760px;margin-inline:auto}header h1{font-size:34px;margin-top:12px}header .ml+.en{color:#ffd5e3}
-.seg{display:flex;gap:4px;background:#570b2b;border-radius:14px;padding:4px}.seg button{flex:1;background:none;color:#fff;min-height:44px;line-height:1.2;padding:4px 6px}.seg .en{color:#ffd5e3!important}
-.seg [aria-pressed=true]{background:var(--gold);color:#3a0519;font-weight:600}.seg [aria-pressed=true] .en{color:#3a0519!important}
+header>*{max-width:760px;margin-inline:auto}header h1{font-size:34px;margin-top:12px}header .en+.ml{color:#ffd5e3}
+.seg{display:flex;gap:4px;background:#570b2b;border-radius:14px;padding:4px}.seg button{flex:1;background:none;color:#fff;min-height:44px;line-height:1.2;padding:4px 6px}.seg .ml{color:#ffd5e3!important}
+.seg [aria-pressed=true]{background:var(--gold);color:#3a0519;font-weight:600}.seg [aria-pressed=true] .ml{color:#3a0519!important}
 header svg{display:block;width:100%;margin-top:4px}
 #dir{margin-top:14px}
 </style>
 <header>
-<div class="seg" id="lang"><button data-v="both">മലയാളം + English</button><button data-v="ml">മലയാളം</button><button data-v="en">English</button></div>
-<h1><span class="ml">ഗാൽവേയിൽ നിന്ന് കൊച്ചിയിലേക്ക്</span><span class="en" style="font-size:.62em">Galway to Kochi, and back</span></h1>
-<div class="seg" id="dir"><button data-v="out"><span class="ml">പോകുന്നത്</span><span class="en">Going to Kochi</span></button><button data-v="ret"><span class="ml">തിരിച്ച്</span><span class="en">Back to Galway</span></button></div>
+<div class="seg" id="lang"><button data-v="both">English + മലയാളം</button><button data-v="en">English</button><button data-v="ml">മലയാളം</button></div>
+<h1><span class="en">Galway to Kochi, and back</span><span class="ml" lang="ml" style="font-size:.62em">ഗാൽവേയിൽ നിന്ന് കൊച്ചിയിലേക്ക്</span></h1>
+<div class="seg" id="dir"><button data-v="out"><span class="en">Going to Kochi</span><span class="ml" lang="ml">പോകുന്നത്</span></button><button data-v="ret"><span class="en">Back to Galway</span><span class="ml" lang="ml">തിരിച്ച്</span></button></div>
 <svg viewBox="0 0 400 250" role="img" aria-label="Route: Galway, Dublin, Doha, Kochi">
 <circle cx="318" cy="52" r="30" fill="#ffc83d"/><path d="M0 120Q90 78 190 112T400 92V250H0Z" fill="#a32a5a"/><path d="M0 172Q120 132 230 165T400 146V250H0Z" fill="#c94a72"/><path d="M0 217Q60 206 120 217T240 217T400 213V250H0Z" fill="#1597a5"/>
 <path d="M42 102Q75 62 112 92Q170 10 230 104Q290 70 348 132" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"/>
@@ -47,56 +47,56 @@ header svg{display:block;width:100%;margin-top:4px}
 <g fill="#fff" font-family="Baloo Chettan 2,sans-serif" font-weight="700" font-size="15" text-anchor="middle"><text x="46" y="194">Galway</text><text x="130" y="194">Dublin</text><text x="230" y="194">Doha</text><text x="336" y="238">Kochi</text></g>
 </svg></header>
 <style>
-#now{background:var(--gold);color:#3a0519;padding-block:22px}#now .ml+.en{color:#5c2a07}#next b{display:block;font:700 40px/1.1 "Baloo Chettan 2",sans-serif}
+#now{background:var(--gold);color:#3a0519;padding-block:22px}#now .en+.ml{color:#5c2a07}#next b{display:block;font:700 40px/1.1 "Baloo Chettan 2",sans-serif}
 .clk{display:flex;gap:18px;margin-top:14px;padding-top:12px;border-top:1.5px solid #3a051944}.clk div{flex:1;font-size:14px}.clk strong{display:block;font-size:22px;font-variant-numeric:tabular-nums}
 </style>
 <section id="now"><div id="next" aria-live="off"></div><div class="clk" id="clk"></div></section>
 <style>
 .f{border-top:3px solid var(--wine);padding:16px 0 26px}.f .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.f label{font-size:14px}.plan{list-style:none;padding:0;margin:14px 0 0}.plan li{display:grid;grid-template-columns:74px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.plan strong{font-size:20px;font-variant-numeric:tabular-nums}
 </style>
-<section id="flights"><h2><span class="ml">വിമാനങ്ങളും ലൈവ് വിവരങ്ങളും</span><span class="en">Flights and live updates</span></h2>
-<p><span class="ml">ഇത് ടിക്കറ്റിലെ വിവരങ്ങളാണ്. വിമാനക്കമ്പനി സമയം മാറ്റാം. യാത്രയുടെ തലേന്നും അന്നും ലൈവ് സ്റ്റാറ്റസ് നോക്കുക.</span><span class="en">These are the flights on the ticket. The airline can change times, so check live status the day before and on the day.</span></p>
+<section id="flights"><h2><span class="en">Flights and live updates</span><span class="ml" lang="ml">വിമാനങ്ങളും ലൈവ് വിവരങ്ങളും</span></h2>
+<p><span class="en">These are the flights on the ticket. The airline can change times, so check live status the day before and on the day.</span><span class="ml" lang="ml">ഇത് ടിക്കറ്റിലെ വിവരങ്ങളാണ്. വിമാനക്കമ്പനി സമയം മാറ്റാം. യാത്രയുടെ തലേന്നും അന്നും ലൈവ് സ്റ്റാറ്റസ് നോക്കുക.</span></p>
 <div id="fl"></div>
-<h3><span class="ml">സമയക്രമം</span><span class="en">Your time plan</span></h3><ol class="plan" id="plan"></ol>
-<p class="note"><span class="ml">എല്ലാ സമയവും അതാത് സ്ഥലത്തെ സമയമാണ്. അവധിക്കാലത്ത് ബസ് സമയം മാറും.</span><span class="en">All times are local to that place. Bus times change over holidays, so check before leaving.</span></p></section>
+<h3><span class="en">Your time plan</span><span class="ml" lang="ml">സമയക്രമം</span></h3><ol class="plan" id="plan"></ol>
+<p class="note"><span class="en">All times are local to that place. Bus times change over holidays, so check before leaving.</span><span class="ml" lang="ml">എല്ലാ സമയവും അതാത് സ്ഥലത്തെ സമയമാണ്. അവധിക്കാലത്ത് ബസ് സമയം മാറും.</span></p></section>
 <style>
 .st{border-top:1px solid var(--line)}.st summary{display:grid;grid-template-columns:46px 1fr 20px;gap:12px;align-items:center;padding:14px 0;cursor:pointer;list-style:none}.st summary::-webkit-details-marker{display:none}.st summary svg{width:46px;height:46px;background:var(--wine);border-radius:12px;padding:10px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.st summary i{width:10px;height:10px;border:solid var(--link);border-width:0 3px 3px 0;transform:rotate(45deg)}.st[open] summary i{transform:rotate(225deg)}
 .st ul,.docs{margin:0;padding:0;list-style:none}.st li,.docs li{padding:4px 0}.ck{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:8px 0;cursor:pointer}.ck input{width:26px;height:26px;min-height:0;accent-color:var(--wine);margin:2px 0 0}.ck:has(:checked) span{opacity:.55}.st .go{padding-bottom:20px}
 </style>
-<section id="steps"><h2><span class="ml">ഓരോ ഘട്ടമായി</span><span class="en">Step by step</span></h2><p><span class="ml">ഓരോന്ന് കഴിയുമ്പോൾ ടിക്ക് ചെയ്യുക.</span><span class="en">Tick each item when it is done.</span></p><div id="sl"></div></section>
+<section id="steps"><h2><span class="en">Step by step</span><span class="ml" lang="ml">ഓരോ ഘട്ടമായി</span></h2><p><span class="en">Tick each item when it is done.</span><span class="ml" lang="ml">ഓരോന്ന് കഴിയുമ്പോൾ ടിക്ക് ചെയ്യുക.</span></p><div id="sl"></div></section>
 <style>
 #gates{background:var(--soft);margin-top:36px;padding-bottom:32px}#gates svg{width:100%;max-width:440px;display:block;margin:12px auto}#gates input{font-size:28px;font-weight:600;text-transform:uppercase;max-width:150px;text-align:center}.arm{stroke:light-dark(#d6a5b8,#74304b);stroke-width:26;stroke-linecap:round;fill:none}.arm.on{stroke:var(--gold)}#gates text{font:700 20px "Baloo Chettan 2",sans-serif;fill:var(--ink);text-anchor:middle}#gates .on+text{fill:#3a0519}#gates text.s{font:600 12.5px "Noto Sans",sans-serif}#gr{font-size:18px;margin-top:12px}
 </style>
-<section id="gates"><h2><span class="ml">ദോഹയിൽ ഗേറ്റ് കണ്ടുപിടിക്കാം</span><span class="en">Find your gate in Doha</span></h2>
-<p><label for="gi"><span class="ml">സ്ക്രീനിൽ കാണുന്ന ഗേറ്റ് നമ്പർ ഇവിടെ എഴുതുക</span><span class="en">Type the gate shown on the airport screen</span></label></p><input id="gi" placeholder="D9" autocomplete="off" maxlength="4"><div id="gr" aria-live="polite"></div>
+<section id="gates"><h2><span class="en">Find your gate in Doha</span><span class="ml" lang="ml">ദോഹയിൽ ഗേറ്റ് കണ്ടുപിടിക്കാം</span></h2>
+<p><label for="gi"><span class="en">Type the gate shown on the airport screen</span><span class="ml" lang="ml">സ്ക്രീനിൽ കാണുന്ന ഗേറ്റ് നമ്പർ ഇവിടെ എഴുതുക</span></label></p><input id="gi" placeholder="D9" autocomplete="off" maxlength="4"><div id="gr" aria-live="polite"></div>
 <svg viewBox="0 0 400 390" role="img" aria-label="Simplified map of Doha airport. A and B at the south, C in the middle, D and E at the north">
 <path class="arm" id="aC" d="M200 270V130"/><text x="200" y="207">C</text><path class="arm" id="aD" d="M186 96L92 42"/><text x="112" y="61">D</text><path class="arm" id="aE" d="M214 96L308 42"/><text x="288" y="61">E</text><path class="arm" id="aA" d="M174 306H62"/><text x="92" y="313">A</text><path class="arm" id="aB" d="M226 306H338"/><text x="308" y="313">B</text>
 <circle cx="200" cy="106" r="25" fill="#1597a5"/><circle cx="200" cy="302" r="25" fill="#7a1540"/><text class="s" x="200" y="66">North Plaza</text><text class="s" x="200" y="348">South Plaza (Lamp Bear)</text><text class="s" x="306" y="205">C joins the</text><text class="s" x="306" y="222">two plazas</text></svg>
-<p class="note"><span class="ml">ഇത് ലളിതമായ ചിത്രമാണ്; യഥാർത്ഥ അളവിലല്ല. ഗേറ്റ് ഓരോ ദിവസവും മാറും. എപ്പോഴും സ്ക്രീൻ നോക്കുക.</span><span class="en">Simplified, not to scale. Gates change from day to day, so always trust the screen.</span></p>
-<div class="go"><a class="btn" target="_blank" rel="noopener" href="https://dohahamadairport.com/airlines/flight-status?type=departures"><span><span class="ml">ദോഹ ലൈവ് ഗേറ്റുകൾ</span><span class="en">Live Doha gates</span></span></a><a class="btn two" style="background:var(--bg)" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hamad+International+Airport+Doha"><span><span class="ml">ദോഹ മാപ്പ്</span><span class="en">Doha airport map</span></span></a></div></section>
-<section id="docs"><h2><span class="ml">കൈയിൽ കരുതേണ്ടവ</span><span class="en">Keep these with you</span></h2><ul class="docs" id="dl"></ul>
-<div class="go"><a class="btn two" target="_blank" rel="noopener" href="https://indianvisaonline.gov.in/"><span><span class="ml">ഇന്ത്യ വിസ വെബ്സൈറ്റ്</span><span class="en">India visa and e-Arrival site</span></span></a><a class="btn two" target="_blank" rel="noopener" href="https://www.irishimmigration.ie/"><span><span class="ml">ഐറിഷ് ഇമിഗ്രേഷൻ</span><span class="en">Irish immigration rules</span></span></a></div></section>
+<p class="note"><span class="en">Simplified, not to scale. Gates change from day to day, so always trust the screen.</span><span class="ml" lang="ml">ഇത് ലളിതമായ ചിത്രമാണ്; യഥാർത്ഥ അളവിലല്ല. ഗേറ്റ് ഓരോ ദിവസവും മാറും. എപ്പോഴും സ്ക്രീൻ നോക്കുക.</span></p>
+<div class="go"><a class="btn" target="_blank" rel="noopener" href="https://dohahamadairport.com/airlines/flight-status?type=departures"><span><span class="en">Live Doha gates</span><span class="ml" lang="ml">ദോഹ ലൈവ് ഗേറ്റുകൾ</span></span></a><a class="btn two" style="background:var(--bg)" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hamad+International+Airport+Doha"><span><span class="en">Doha airport map</span><span class="ml" lang="ml">ദോഹ മാപ്പ്</span></span></a></div></section>
+<section id="docs"><h2><span class="en">Keep these with you</span><span class="ml" lang="ml">കൈയിൽ കരുതേണ്ടവ</span></h2><ul class="docs" id="dl"></ul>
+<div class="go"><a class="btn two" target="_blank" rel="noopener" href="https://indianvisaonline.gov.in/"><span><span class="en">India visa and e-Arrival site</span><span class="ml" lang="ml">ഇന്ത്യ വിസ വെബ്സൈറ്റ്</span></span></a><a class="btn two" target="_blank" rel="noopener" href="https://www.irishimmigration.ie/"><span><span class="en">Irish immigration rules</span><span class="ml" lang="ml">ഐറിഷ് ഇമിഗ്രേഷൻ</span></span></a></div></section>
 <style>
 #cards button{display:block;width:100%;text-align:start;background:none;color:var(--ink);border-top:1px solid var(--line);border-radius:0;padding:14px 0}
 dialog{border:0;padding:24px;width:100%;max-width:none;height:100%;max-height:none;background:var(--gold);color:#3a0519}dialog p{font:700 38px/1.2 "Baloo Chettan 2",sans-serif;margin:12vh 0 24px}dialog button{background:#3a0519;color:#fff;padding:8px 24px}dialog div{font-size:18px;margin-bottom:28px}
 .tel{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}.tel a{font-weight:600;font-size:20px;color:var(--link)}
 </style>
-<section id="help"><h2><span class="ml">സഹായം വേണോ?</span><span class="en">Need help?</span></h2><p><span class="ml">ഒന്നിൽ തൊടുക, ഫോൺ ജീവനക്കാരെ കാണിക്കുക.</span><span class="en">Tap one and show the phone to airport staff.</span></p><div id="cards"></div>
-<h3 style="margin:28px 0 10px"><span class="ml">വീട്ടുകാരെ അറിയിക്കാം</span><span class="en">Message family on WhatsApp</span></h3><div class="go" id="wa"></div>
-<h3 style="margin:28px 0 10px"><span class="ml">അടിയന്തര നമ്പറുകൾ</span><span class="en">Emergency numbers</span></h3>
+<section id="help"><h2><span class="en">Need help?</span><span class="ml" lang="ml">സഹായം വേണോ?</span></h2><p><span class="en">Tap one and show the phone to airport staff.</span><span class="ml" lang="ml">ഒന്നിൽ തൊടുക, ഫോൺ ജീവനക്കാരെ കാണിക്കുക.</span></p><div id="cards"></div>
+<h3 style="margin:28px 0 10px"><span class="en">Message family on WhatsApp</span><span class="ml" lang="ml">വീട്ടുകാരെ അറിയിക്കാം</span></h3><div class="go" id="wa"></div>
+<h3 style="margin:28px 0 10px"><span class="en">Emergency numbers</span><span class="ml" lang="ml">അടിയന്തര നമ്പറുകൾ</span></h3>
 <div class="tel"><span>Ireland · അയർലൻഡ്</span><a href="tel:112">112</a></div><div class="tel"><span>Qatar · ഖത്തർ</span><a href="tel:999">999</a></div><div class="tel"><span>India · ഇന്ത്യ</span><a href="tel:112">112</a></div><div class="tel"><span>Kochi airport · കൊച്ചി എയർപോർട്ട്</span><a href="tel:+914842610115">+91 484 2610115</a></div></section>
-<section id="install"><h2><span class="ml">ഫോണിൽ ഇൻസ്റ്റാൾ ചെയ്യാം</span><span class="en">Install on the phone</span></h2>
-<button class="btn" id="ib" hidden style="width:100%;margin-top:14px"><span><span class="ml">ഇൻസ്റ്റാൾ ചെയ്യുക</span><span class="en">Install app</span></span></button>
-<h3 style="margin-top:18px">iPhone</h3><p><span class="ml">ഈ പേജ് Safari-യിൽ തുറക്കുക. Share ബട്ടൺ തൊടുക, പിന്നെ “Add to Home Screen”, “Add”.</span><span class="en">Open this page in Safari. Tap Share, then “Add to Home Screen”, then “Add”.</span></p>
-<h3>Android</h3><p><span class="ml">Chrome-ൽ തുറക്കുക. മുകളിലെ ⋮ തൊടുക, പിന്നെ “Install app” അല്ലെങ്കിൽ “Add to Home screen”.</span><span class="en">Open in Chrome. Tap ⋮ at the top, then “Install app” or “Add to Home screen”.</span></p>
-<p class="note"><span class="ml">ഒരിക്കൽ തുറന്നാൽ നിർദ്ദേശങ്ങൾ ഇന്റർനെറ്റ് ഇല്ലാതെയും കാണാം. ലൈവ് വിവരങ്ങൾക്കും മാപ്പിനും ഇന്റർനെറ്റ് വേണം. മാറ്റുന്ന വിവരങ്ങൾ ഈ ഫോണിൽ മാത്രമേ സൂക്ഷിക്കൂ.</span><span class="en">After you open it once, the instructions also work without internet. Live updates and maps need internet. Changes you make stay only on this phone.</span></p></section>
+<section id="install"><h2><span class="en">Install on the phone</span><span class="ml" lang="ml">ഫോണിൽ ഇൻസ്റ്റാൾ ചെയ്യാം</span></h2>
+<button class="btn" id="ib" hidden style="width:100%;margin-top:14px"><span><span class="en">Install app</span><span class="ml" lang="ml">ഇൻസ്റ്റാൾ ചെയ്യുക</span></span></button>
+<h3 style="margin-top:18px">iPhone</h3><p><span class="en">Open this page in Safari. Tap Share, then “Add to Home Screen”, then “Add”.</span><span class="ml" lang="ml">ഈ പേജ് Safari-യിൽ തുറക്കുക. Share ബട്ടൺ തൊടുക, പിന്നെ “Add to Home Screen”, “Add”.</span></p>
+<h3>Android</h3><p><span class="en">Open in Chrome. Tap ⋮ at the top, then “Install app” or “Add to Home screen”.</span><span class="ml" lang="ml">Chrome-ൽ തുറക്കുക. മുകളിലെ ⋮ തൊടുക, പിന്നെ “Install app” അല്ലെങ്കിൽ “Add to Home screen”.</span></p>
+<p class="note"><span class="en">After you open it once, the instructions also work without internet. Live updates and maps need internet. Changes you make stay only on this phone.</span><span class="ml" lang="ml">ഒരിക്കൽ തുറന്നാൽ നിർദ്ദേശങ്ങൾ ഇന്റർനെറ്റ് ഇല്ലാതെയും കാണാം. ലൈവ് വിവരങ്ങൾക്കും മാപ്പിനും ഇന്റർനെറ്റ് വേണം. മാറ്റുന്ന വിവരങ്ങൾ ഈ ഫോണിൽ മാത്രമേ സൂക്ഷിക്കൂ.</span></p></section>
 <dialog id="dg"><p id="dt" lang="en"></p><div id="dm" lang="ml"></div><button id="dc">Close · അടയ്ക്കുക</button></dialog>
 <style>
-nav{position:fixed;inset:auto 0 0;background:var(--wine);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}nav a{flex:1;max-width:150px;min-height:54px;display:grid;place-content:center;text-align:center;color:#fff;text-decoration:none;font-weight:600;font-size:15px;line-height:1.25}nav .en{color:#ffd5e3!important;font-size:13px!important}
+nav{position:fixed;inset:auto 0 0;background:var(--wine);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}nav a{flex:1;max-width:150px;min-height:54px;display:grid;place-content:center;text-align:center;color:#fff;text-decoration:none;font-weight:600;font-size:15px;line-height:1.25}nav .ml{color:#ffd5e3!important;font-size:13px!important}
 </style>
-<nav><a href="#flights"><span class="ml">വിമാനം</span><span class="en">Flights</span></a><a href="#steps"><span class="ml">ഘട്ടങ്ങൾ</span><span class="en">Steps</span></a><a href="#gates"><span class="ml">ഗേറ്റ്</span><span class="en">Gates</span></a><a href="#help"><span class="ml">സഹായം</span><span class="en">Help</span></a></nav>
+<nav><a href="#flights"><span class="en">Flights</span><span class="ml" lang="ml">വിമാനം</span></a><a href="#steps"><span class="en">Steps</span><span class="ml" lang="ml">ഘട്ടങ്ങൾ</span></a><a href="#gates"><span class="en">Gates</span><span class="ml" lang="ml">ഗേറ്റ്</span></a><a href="#help"><span class="en">Help</span><span class="ml" lang="ml">സഹായം</span></a></nav>
 <script>{
-const $=i=>document.getElementById(i),T=(m,e)=>`<span class="ml" lang="ml">${m}</span><span class="en" lang="en">${e}</span>`,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const $=i=>document.getElementById(i),T=(m,e)=>`<span class="en" lang="en">${e}</span><span class="ml" lang="ml">${m}</span>`,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const KEY='kochi-trip-2';let S={l:'both',d:'out',ck:{},f:{a:{n:'QR018',t:'14:05',d:'2027-02-05',g:''},b:{n:'QR4782',t:'07:10',d:'2027-02-06',g:''},c:{n:'QR4783',t:'15:10',d:'2027-03-06',g:''},e:{n:'QR019',t:'01:30',d:'2027-03-07',g:''}}};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...o,f:{...S.f,...o.f}}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -188,7 +188,7 @@ else if(!nx)h=`<h3>${T('ഈ യാത്ര കഴിഞ്ഞു.','This journe
 else{const m=Math.ceil((nx[0]-n)/6e4),d=m/1440|0,hh=(m%1440)/60|0,z=nx[1][5]||L[nx[1][1]][4];h=T('അടുത്തത്','Next')+`<b>${d?d+'d ':''}${d||hh?hh+'h ':''}${m%60}m</b><h3>${T(nx[1][3],nx[1][4])}</h3><span>${new Intl.DateTimeFormat('en-GB',{timeZone:z,weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(nx[0])}, ${z===DUB?'Irish':z===DOH?'Doha':'Indian'} time</span>`}
 $('next').innerHTML=h;$('clk').innerHTML=[['Ireland','അയർലൻഡ്',DUB],['Doha','ദോഹ',DOH],['Kochi','കൊച്ചി',COK]].map(([e,m,z])=>`<div>${T(m,e)}<strong>${new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit'}).format(n)}</strong></div>`).join('')}
 function seg(){document.body.dataset.l=S.l;for(const[i,v]of[['lang',S.l],['dir',S.d]])$(i).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
-function all(){seg();flights();plan();steps();$('gi').value=S.f[dk()].g;gate();now();$('wa').innerHTML=W[S.d].map(p=>{const m={'Dublin airport':'ഡബ്ലിൻ എയർപോർട്ടിൽ','Kochi airport':'കൊച്ചി എയർപോർട്ടിൽ',Doha:'ദോഹയിൽ',Kochi:'കൊച്ചിയിൽ',Dublin:'ഡബ്ലിനിൽ'}[p]+' എത്തി';return A('https://wa.me/?text='+encodeURIComponent(m+'. I have reached '+p+'.'),m,'Reached '+p)}).join('')}
+function all(){seg();flights();plan();steps();$('gi').value=S.f[dk()].g;gate();now();$('wa').innerHTML=W[S.d].map(p=>{const m={'Dublin airport':'ഡബ്ലിൻ എയർപോർട്ടിൽ','Kochi airport':'കൊച്ചി എയർപോർട്ടിൽ',Doha:'ദോഹയിൽ',Kochi:'കൊച്ചിയിൽ',Dublin:'ഡബ്ലിനിൽ'}[p]+' എത്തി';return A('https://wa.me/?text='+encodeURIComponent('I have reached '+p+'. '+m+'.'),m,'Reached '+p)}).join('')}
 $('dl').innerHTML=D.map((x,i)=>`<li>${ck('doc'+i,x[0],x[1])}</li>`).join('');
 $('cards').innerHTML=C.map((x,i)=>`<button data-c="${i}">${T(x[0],x[1])}</button>`).join('');
 $('lang').onclick=e=>{const b=e.target.closest('button');if(b){S.l=b.dataset.v;seg();save()}};
