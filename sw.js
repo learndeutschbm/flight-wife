@@ -14,7 +14,7 @@ self.addEventListener('activate', e => e.waitUntil(
 ));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
-  if (e.request.method !== 'GET') return;
+  if (e.request.method !== 'GET' || u.pathname.startsWith('/api/')) return;
   if (u.origin !== location.origin && !FONTS.includes(u.hostname)) return;
   e.respondWith(
     fetch(e.request).then(r => {
